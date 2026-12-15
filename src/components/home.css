@@ -3,15 +3,16 @@
 }
 
 /* The hero is one block: the photo and its caption on the left, the product
-   slideshow on the right, both exactly the same height. The old version let
-   the tall slideshow set the row height and left a band of white under the
-   caption. */
+   slideshow on the right, both ending on the same line. The panel takes the
+   shape of the slides themselves: they are square product photos, so the panel
+   is square and the photo fills it edge to edge instead of sitting in a wide
+   white box with air around it. The row height follows the square panel and the
+   left column stretches to meet it, so there is no dead space anywhere. */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.73fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 16px;
   align-items: stretch;
-  aspect-ratio: 1232 / 540;
   padding-top: 1rem;
 }
 
@@ -23,18 +24,21 @@
 
 .pic {
   display: block;
-  flex: 1 1 auto;
+  flex: 1 1 0;
   width: 100%;
   min-height: 0;
   object-fit: cover;
   object-position: center 60%;
 }
 
-/* Product photos keep their whole shape inside the slideshow instead of being
-   cropped by the box, the way the product cards already show them. */
+/* Square panel for square slides, so each product photo fills the panel.
+   max-height: none overrides the slideshow's own 460px cap, which would
+   otherwise letterbox a wide panel around a square photo. */
 .hero .slideshow-container {
-  height: 100%;
-  aspect-ratio: auto;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1 / 1;
   background-color: #ffffff;
 }
 
@@ -138,14 +142,11 @@
     flex: 0 0 auto;
     aspect-ratio: 780 / 380;
   }
-  /* Stacked, the slideshow becomes a square panel the same width as the
-     photos it shows, instead of a wide box with the product lost in white. */
+  /* Stacked, the panel runs the full width of the column like the photo above
+     it, so the product fills its section instead of floating in white. */
   .hero .slideshow-container {
-    width: min(100%, 440px);
-    height: auto;
-    aspect-ratio: 1 / 1;
-    max-height: none;
-    margin-inline: auto;
+    width: 100%;
+    margin-inline: 0;
   }
   .footer2 {
     padding: 1.25rem 1.25rem;

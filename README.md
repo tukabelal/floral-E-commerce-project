@@ -39,7 +39,7 @@ Checked in a real browser at 390px, 768px and 1440px on every page - home, plant
 
 ## The home page
 
-The hero is one block. The photo and its dark caption sit on the left, the product slideshow on the right, and the two columns share one height at every width, so the caption and the slideshow end on the same line instead of leaving a band of white under the caption. The slideshow shows each product whole (`object-fit: contain` on white, the treatment the product cards already use) rather than cropping a wide photo into a tall box; below 900px it becomes a square panel the same width as the photos it shows.
+The hero is one block. The photo and its dark caption sit on the left, the product slideshow on the right, and the panel takes the shape of the slides it shows: they are square product photos, so the panel is square and each photo fills it edge to edge instead of sitting in a wider box with white around it. Nothing is cropped (`object-fit: contain`, the treatment the product cards already use), the row height follows the square panel, and the two columns share one height at every width, so the caption and the panel end on the same line. Below 900px the panel runs the full width of the column under the photo and its caption.
 
 The page closes with a plant care guide directly above the footer: the four things that decide whether a houseplant settles in (light, watering by touch, drainage, repotting in spring), then a way into the plants and the pots. It is the shop's own advice rather than decoration, on the same dark olive as the hero caption, and it stacks to a single column on a phone.
 
