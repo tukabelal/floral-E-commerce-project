@@ -21,27 +21,29 @@ const Home = () => {
 
   return (
     <div className="home">
-      <div className="container">
-        <section className="hero">
-          <div className="hero-copy">
-            <img
-              src={assetUrl("/spacejoy-mweDhudGmIc-unsplash.jpg")}
-              className="pic"
-              alt="Decorative background"
-            />
-            <div className="footer2">
-              <h2 className="text">
-                The Essentials for Your
-                <br /> Plant Passion and Beyond
-              </h2>
-              <Link to="/plants" className="shop-link">
-                Shop Plants
-              </Link>
-            </div>
+      {/* The hero is a full-width band: it runs edge to edge of the window,
+          wider on purpose than the centred column every other section uses. */}
+      <section className="hero">
+        <div className="hero-copy">
+          <img
+            src={assetUrl("/spacejoy-mweDhudGmIc-unsplash.jpg")}
+            className="pic"
+            alt="Decorative background"
+          />
+          <div className="footer2">
+            <h2 className="text">
+              The Essentials for Your
+              <br /> Plant Passion and Beyond
+            </h2>
+            <Link to="/plants" className="shop-link">
+              Shop Plants
+            </Link>
           </div>
-          <Slideshow images={SLIDES.map(assetUrl)} interval={4000} />
-        </section>
+        </div>
+        <Slideshow images={SLIDES.map(assetUrl)} interval={4000} />
+      </section>
 
+      <div className="container">
         <section className="best-seller">
           <h1 className="best">Best Seller</h1>
           {isPending && <p>Loading best sellers...</p>}

@@ -1,19 +1,23 @@
-.home {
-  padding-bottom: 0.5rem;
-}
+/* The home page ends on the care guide, and the care guide sits directly on
+   the footer, so the page carries no bottom padding: a strip of white there
+   would show as a gap between the two bands. */
 
-/* The hero is one block: the photo and its caption on the left, the product
-   slideshow on the right, both ending on the same line. The panel takes the
-   shape of the slides themselves: they are square product photos, so the panel
-   is square and the photo fills it edge to edge instead of sitting in a wide
-   white box with air around it. The row height follows the square panel and the
-   left column stretches to meet it, so there is no dead space anywhere. */
+/* The hero is a full-width band: it runs edge to edge of the window, wider on
+   purpose than the centred column the sections below it use. The photo and its
+   caption take the left column, the product panel the right, and both end on
+   the same line. The panel takes the shape of the slides themselves: they are
+   square product photos, so the panel is square and the photo fills it edge to
+   edge instead of sitting in a wide white box with air around it. The panel
+   stops growing at 620px so a very wide screen does not turn it into a tower;
+   the photo takes whatever width is left over. */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) min(42vw, 620px);
+  gap: 0;
   align-items: stretch;
-  padding-top: 1rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 .hero-copy {
@@ -135,7 +139,7 @@
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 0;
     aspect-ratio: auto;
   }
   .pic {
@@ -168,9 +172,6 @@
 }
 
 @media (max-width: 560px) {
-  .hero {
-    padding-top: 0.75rem;
-  }
   .footer2 {
     padding: 1.1rem 1rem;
     gap: 0.6rem;
