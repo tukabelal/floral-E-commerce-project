@@ -1,156 +1,162 @@
 .footer {
+  width: 100%;
+  margin-top: 4rem;
+  padding: 0;
   background-color: #e1fabf;
-  width: 1295px;
-  height: 380px;
-  margin-left: -10px;
-  margin-top: 620px;
-  position: absolute;
-  color: black;
-  text-align: center;
+  color: #3f4e18;
 }
 
-.product-details-footer {
-  position: absolute;
-  margin-top: -50px;
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2.5rem 24px 1.75rem;
 }
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: inherit;
+}
+.footer-brand:hover {
+  color: inherit;
+}
+
 .logo {
-  width: 100px;
-  height: 100px;
-  position: absolute;
-  margin-left: -640px;
-  margin-top: -10px;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
 }
 
 .blooom {
-  color: black;
-  position: absolute;
-  margin-left: 95px;
-  margin-top: -6px;
-  font-weight: 900;
-  font-size: 16px;
+  margin: 0;
   font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
     "Lucida Sans", Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: inherit;
 }
+
+.footer-newsletter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+}
+
 #join {
   font-weight: 900;
-  font-size: 50px;
+  font-size: clamp(1.8rem, 4vw, 3.1rem);
+  line-height: 1.1;
 }
+
 .head {
-  font-weight: 100px;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
 }
+
+.newsletter-field {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(100%, 300px);
+  margin-top: 0.25rem;
+}
+
 .email2 {
-  width: 230px;
-  height: 30px;
-  border-radius: 20px;
-  padding-left: 20px;
-  outline: none;
+  flex: 1;
+  width: 100%;
+  height: 38px;
+  padding: 0 18px;
   border: none;
+  border-radius: 20px;
+  outline: none;
 }
-.about {
-  color: white;
-  font-weight: 300;
-  margin-left: -360px;
-}
-.about:active {
-  color: white;
-}
-.about:hover {
-  color: white;
-}
-.about:visited {
-  color: white;
-}
-.shipping {
-  color: white;
-  margin-left: 45px;
-  font-weight: 300;
-}
-.shipping:active {
-  color: white;
-}
-.shipping:hover {
-  color: white;
-}
-.shipping:visited {
-  color: white;
-}
-.privacy {
-  color: white;
-  margin-left: 45px;
-  font-weight: 300;
-}
-.privacy:active {
-  color: white;
-}
-.privacy:hover {
-  color: white;
-}
-.privacy:visited {
-  color: white;
-}
-.terms {
-  color: white;
-  margin-left: 45px;
-  font-weight: 300;
-}
-.terms:active {
-  color: white;
-}
-.terms:hover {
-  color: white;
-}
-.terms:visited {
-  color: white;
-}
-.refund {
-  color: white;
-  margin-left: 45px;
-  font-weight: 300;
-}
-.refund:active {
-  color: white;
-}
-.refund:hover {
-  color: white;
-}
-.refund:visited {
-  color: white;
-}
-.custSer {
-  color: white;
-  margin-left: 45px;
-  font-weight: 300;
-}
-.custSer:active {
-  color: white;
-}
-.custSer:hover {
-  color: white;
-}
-.custSer:visited {
-  color: white;
-}
-.icons {
-  display: inline-block;
-  position: absolute;
-  margin-left: 430px;
-  cursor: pointer;
-}
-.facebook {
-  margin-left: -400px;
-}
-.instagram {
-  margin-left: 30px;
-}
-.twitter {
-  margin-left: 30px;
-}
-.input {
-  display: inline-block;
-}
+
 .send {
-  position: absolute;
-  margin-left: 130px;
-  margin-top: -65px;
+  flex: 0 0 auto;
   cursor: pointer;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(63, 78, 24, 0.18);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.footer-links a {
+  padding: 0.35rem 0;
+  color: inherit;
+  font-weight: 300;
+}
+.footer-links a:hover,
+.footer-links a:active,
+.footer-links a:visited {
+  color: inherit;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-left: auto;
+}
+.icons svg {
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .footer {
+    margin-top: 2.5rem;
+  }
+  .footer-inner {
+    padding: 2rem 16px 1.5rem;
+  }
+  .footer-top {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  .footer-brand {
+    align-items: center;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+  }
+  .icons {
+    margin-left: 0;
+  }
+  .footer-links {
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
+  }
+  .footer-links a {
+    padding: 0.45rem 0;
+  }
 }

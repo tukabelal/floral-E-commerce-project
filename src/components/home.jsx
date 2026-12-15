@@ -20,68 +20,75 @@ const Home = () => {
 
   return (
     <div className="home">
-      <div>
-        <img
-          src={assetUrl("/spacejoy-mweDhudGmIc-unsplash.jpg")}
-          className="pic"
-          alt="Decorative background"
-        />
-        <div className="footer2">
-          <h2 className="text">
-            The Essentials for Your
-            <br /> Plant Passion and Beyond
-          </h2>
-          <Link to="/plants" className="linkk">
-            <h4>Shop Plants</h4>
-          </Link>
-        </div>
-      </div>
-      <Slideshow images={SLIDES.map(assetUrl)} interval={4000} />
-      <div className="best-seller">
-        <h1 className="best">Best Seller</h1>
-        <div className="plants-grid">
+      <div className="container">
+        <section className="hero">
+          <div className="hero-copy">
+            <img
+              src={assetUrl("/spacejoy-mweDhudGmIc-unsplash.jpg")}
+              className="pic"
+              alt="Decorative background"
+            />
+            <div className="footer2">
+              <h2 className="text">
+                The Essentials for Your
+                <br /> Plant Passion and Beyond
+              </h2>
+              <Link to="/plants" className="shop-link">
+                Shop Plants
+              </Link>
+            </div>
+          </div>
+          <Slideshow images={SLIDES.map(assetUrl)} interval={4000} />
+        </section>
+
+        <section className="best-seller">
+          <h1 className="best">Best Seller</h1>
           {isPending && <p>Loading best sellers...</p>}
           {isError && <p>{errorMessage(error)}</p>}
-          {best.map((item) => (
-              <div key={item.id} className="grid-item">
-                <Link to={`/${item.category}/${item.id}`}>
-                  <img
-                    src={assetUrl(item.image)}
-                    alt={item.name}
-                    className="plants-image"
-                  />
-                  <p>{item.name}</p>
-                  <p>{formatPrice(item.price)}</p>
-                  {item.onSale && <div className="sale-tag">Sale</div>}
+          <div className="card-grid">
+            {best.map((item) => (
+              <div key={item.id} className="card">
+                <Link to={`/${item.category}/${item.id}`} className="card-link">
+                  <span className="card-media">
+                    <img src={assetUrl(item.image)} alt={item.name} />
+                  </span>
+                  <p className="card-title">{item.name}</p>
+                  <p className="card-price">{formatPrice(item.price)}</p>
                 </Link>
+                {item.onSale && <div className="sale-tag">Sale</div>}
               </div>
             ))}
-        </div>
+          </div>
+        </section>
       </div>
-      <div className="seller">
-        <img
-          src={assetUrl("/a beautiful woman in her thirties .png")}
-          className="woman"
-          alt="Bloom Founder"
-        />
-        <span className="amelia">Amelia Delos, Bloom&Beyond Founder</span>
-        <div className="seller-text">
-          <span className="effort">
-            Effortless Indoor
-            <br /> Gardening
-          </span>
-          <br />
-          This is the space to introduce the business and what it has to offer.
-          <br />
-          Define the qualities and values that make it unique.
-          <br />
-          <br /> This is the space to introduce visitors to the business or
-          brand.
-          <br /> Briefly explain who's behind it, what it does, and what makes
-          it unique. <br />
-          Share its core values and what this site has to offer.
+
+      <section className="seller">
+        <div className="container seller-inner">
+          <figure className="founder">
+            <img
+              src={assetUrl("/a beautiful woman in her thirties .png")}
+              className="woman"
+              alt="Bloom Founder"
+            />
+            <figcaption className="amelia">Amelia Delos, Bloom&Beyond Founder</figcaption>
+          </figure>
+          <div className="seller-text">
+            <span className="effort">
+              Effortless Indoor
+              <br /> Gardening
+            </span>
+            This is the space to introduce the business and what it has to offer.
+            <br />
+            Define the qualities and values that make it unique.
+            <br />
+            <br /> This is the space to introduce visitors to the business or
+            brand.
+            <br /> Briefly explain who's behind it, what it does, and what makes
+            it unique. <br />
+            Share its core values and what this site has to offer.
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

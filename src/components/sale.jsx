@@ -12,16 +12,18 @@ function Sale() {
       <h1>Sale</h1>
       {isPending && <p>Loading the sale...</p>}
       {isError && <p>{errorMessage(error)}</p>}
-      <div className="tools-grid">
-        {!isPending && sales.length === 0 && <p>No items for sale</p>}
+      {!isPending && sales.length === 0 && <p>No items for sale</p>}
+      <div className="card-grid">
         {sales.map((item) => (
-          <div key={item.id} className="grid-item">
-            <Link to={`/${item.category}/${item.id}`} className="link">
-              <img src={assetUrl(item.image)} alt={item.name} className="tool-image" />
-              <h3>{item.name}</h3>
-              <p>{formatPrice(item.price)}</p>
-              <div className="sale-tag">Sale</div>
+          <div key={item.id} className="card">
+            <Link to={`/${item.category}/${item.id}`} className="card-link">
+              <span className="card-media">
+                <img src={assetUrl(item.image)} alt={item.name} />
+              </span>
+              <p className="card-title">{item.name}</p>
+              <p className="card-price">{formatPrice(item.price)}</p>
             </Link>
+            <div className="sale-tag">Sale</div>
           </div>
         ))}
       </div>

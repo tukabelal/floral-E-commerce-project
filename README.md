@@ -8,6 +8,10 @@ A plant and garden shop: browse plants, pots and tools, search the catalogue, op
 
 ![The cart open over the home page](docs/cart.png)
 
+The same pages on a phone (390px) and a tablet (768px):
+
+<img src="docs/mobile.png" alt="The home page on a phone" width="280" /> <img src="docs/tablet.png" alt="The plants page on a tablet" width="420" />
+
 ## What this is
 
 Bloom & Beyond started as a static React storefront that read its products from a JSON file and borrowed someone else's public API for login. This version keeps the design and puts a real backend behind it:
@@ -15,6 +19,23 @@ Bloom & Beyond started as a static React storefront that read its products from 
 - a **React 19 + Vite** front end with routing, search, product pages and a cart
 - a **small Express API** that serves the catalogue and handles accounts, with password hashing, session tokens and tests
 - **TanStack Query** for everything that talks to the API
+
+## Responsive layout
+
+The first version of this front end was laid out with absolute positions and fixed pixel offsets: the header controls sat at `margin-left: 900px`, the hero image was 780px wide whatever the screen, and the footer was a 1295px block pushed down by 620px. On a phone the page was about four times wider than the screen.
+
+The layout is now built from flow: one content column (`max-width: 1280px`, centred), flex rows in the header and the footer, and CSS grids for the product cards. The fixed offsets are gone.
+
+- **Header** - logo, navigation, search and the account and cart controls share one row on a desktop; the search field moves to its own row below 1024px; below 640px the navigation becomes a row of its own and the search field takes the full width.
+- **Product grids** - `repeat(auto-fit, minmax(220px, 1fr))`, so the same markup gives five columns on a desktop, three on a tablet and two on a phone. Search results stay one per row on a phone because each card carries a description.
+- **Product cards** - every photo sits in the same square box with `object-fit: contain`, so rows line up whatever shape the original image is, and the sale badge is pinned to the card instead of offset by a magic number.
+- **Product page** - image and details side by side above 900px, stacked below it.
+- **Cart** - the panel is `min(360px, 92vw)`, each line is a grid rather than pixel offsets, and the summary stays pinned to the bottom of the panel.
+- **Login** - the wallpaper covers the viewport at any size, the fields are a full-width column, and on a phone the form sits on a light panel so it stays readable over the photo.
+- **Footer** - brand and newsletter on one row, links and social icons on the next, one centred column on a phone.
+- Icons that were click targets on their own (search, cart, the trash in the cart) now have a tap area of about 40px, and the navigation links are 44px tall on a phone.
+
+Checked in a real browser at 390px, 768px and 1440px on every page - home, plants, tools, sale, product, search, login, the info pages and the cart open. `document.scrollWidth` equals the viewport width on all of them, so nothing scrolls sideways and no element runs past the right edge.
 
 ## Run it locally
 
@@ -168,6 +189,7 @@ Fourteen tests run against the real Express app on a random port, with a throwaw
 - The page was titled "Vite + React" with a missing `vite.svg` favicon; it now has a real title, description and icon.
 - The front end could not be deployed under a sub-path: images were root-relative and the router had no base. Both now follow `BASE_URL`, and `public/404.html` keeps deep links working on GitHub Pages.
 - Four lint errors (unused variables and a handler that was never called) and two dependencies that were not used (`react-router`, `dom`).
+- The storefront could not be used on a phone or a tablet: most of the page sat off screen. It is now laid out in flow at every width, with the header, the grids, the product page, the cart, the login screen and the footer rebuilt. See [Responsive layout](#responsive-layout).
 
 ## Not done on purpose
 

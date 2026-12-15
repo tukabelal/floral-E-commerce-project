@@ -37,7 +37,11 @@ function ProductDetails({ category }) {
   };
 
   if (isPending) {
-    return <p>Loading...</p>;
+    return (
+      <div className="product-details">
+        <p>Loading...</p>
+      </div>
+    );
   }
 
   if (isError || !product || (category && product.category !== category)) {
@@ -54,40 +58,55 @@ function ProductDetails({ category }) {
   return (
     <div className="product-details">
       {successMessage && <div className="success-message">{successMessage}</div>}
-      <h1 className="name">{product.name}</h1>
-      <img src={assetUrl(product.image)} alt={product.name} />
-      <p className="price">{formatPrice(product.price)}</p>
-      <p className="desc">{product.description}</p>
-      <label htmlFor="size" className="size">
-        Size:
-      </label>
-      <select
-        id="size"
-        className="options"
-        value={selectedSize}
-        onChange={(event) => setSelectedSize(event.target.value)}
-      >
-        <option disabled hidden value="">
-          Select Size
-        </option>
-        {sizes.map((size) => (
-          <option key={size} value={size}>
-            {size}
-          </option>
-        ))}
-      </select>
-      <div className="buttons">
-        <button onClick={() => handleQuantityChange(-1)} className="minus" disabled={number <= 1}>
-          -
-        </button>
-        <span>{number}</span>
-        <button onClick={() => handleQuantityChange(1)} className="plus">
-          +
-        </button>
+      <div className="product-layout">
+        <div className="product-media">
+          <img src={assetUrl(product.image)} alt={product.name} />
+        </div>
+        <div className="product-info">
+          <h1 className="name">{product.name}</h1>
+          <p className="price">{formatPrice(product.price)}</p>
+          <p className="desc">{product.description}</p>
+          <label htmlFor="size" className="size">
+            Size:
+          </label>
+          <select
+            id="size"
+            className="options"
+            value={selectedSize}
+            onChange={(event) => setSelectedSize(event.target.value)}
+          >
+            <option disabled hidden value="">
+              Select Size
+            </option>
+            {sizes.map((size) => (
+              <option key={size} value={size}>
+                {size}
+              </option>
+            ))}
+          </select>
+          <div className="buttons">
+            <button
+              onClick={() => handleQuantityChange(-1)}
+              className="minus"
+              disabled={number <= 1}
+              aria-label="Decrease quantity"
+            >
+              -
+            </button>
+            <span>{number}</span>
+            <button
+              onClick={() => handleQuantityChange(1)}
+              className="plus"
+              aria-label="Increase quantity"
+            >
+              +
+            </button>
+          </div>
+          <button onClick={handleAddToCart} className="add">
+            Add To Cart
+          </button>
+        </div>
       </div>
-      <button onClick={handleAddToCart} className="add">
-        Add To Cart
-      </button>
     </div>
   );
 }

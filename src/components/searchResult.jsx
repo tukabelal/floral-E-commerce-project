@@ -14,9 +14,7 @@ function SearchResults() {
   if (!query) {
     return (
       <div className="search-results-page">
-        <div className="results-grid">
-          <p>Type a plant, pot or tool into the search bar to get started.</p>
-        </div>
+        <p>Type a plant, pot or tool into the search bar to get started.</p>
       </div>
     );
   }
@@ -25,15 +23,17 @@ function SearchResults() {
     <div className="search-results-page">
       {isPending && <p>Searching for "{query}"...</p>}
       {isError && <p>{errorMessage(error)}</p>}
-      <div className="results-grid">
-        {!isPending && results.length === 0 && <p>No products match your search query.</p>}
+      {!isPending && results.length === 0 && <p>No products match your search query.</p>}
+      <div className="card-grid">
         {results.map((item) => (
-          <div key={item.id} className="result-item">
-            <Link to={`/${item.category}/${item.id}`} className="result-link">
-              <img src={assetUrl(item.image)} alt={item.name} className="result-image" />
-              <h2>{item.name}</h2>
-              <p>{item.description}</p>
-              <p>Price: {formatPrice(item.price)}</p>
+          <div key={item.id} className="card">
+            <Link to={`/${item.category}/${item.id}`} className="card-link">
+              <span className="card-media">
+                <img src={assetUrl(item.image)} alt={item.name} />
+              </span>
+              <p className="card-title">{item.name}</p>
+              <p className="card-desc">{item.description}</p>
+              <p className="card-price">Price: {formatPrice(item.price)}</p>
             </Link>
           </div>
         ))}

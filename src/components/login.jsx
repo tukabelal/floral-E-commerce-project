@@ -38,49 +38,51 @@ function Login() {
       <h1>{isSignup ? "Sign Up" : "Log In"}</h1>
       {error && <p style={{ color: "red" }}>{error}</p>}
       {isDemoMode && (
-        <p style={{ color: "#3f4e18", maxWidth: "28rem", textAlign: "center" }}>
+        <p className="login-note">
           This is the demo build without the API running: any email and a password of 8 or more
           characters will sign you in.
         </p>
       )}
       <form onSubmit={handleSubmit}>
         {isSignup && (
-          <>
+          <label className="field">
+            <FontAwesomeIcon icon={faUser} size="s" className="field-icon" />
             <input
               type="text"
               placeholder="Name"
+              aria-label="Name"
               className="email"
               value={name}
               onChange={(event) => setName(event.target.value)}
             />
-            <FontAwesomeIcon icon={faUser} size="s" style={{ color: "#3f4e18" }} className="user" />
-            <br />
-            <br />
-          </>
+          </label>
         )}
-        <input
-          type="email"
-          placeholder="Email"
-          className="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
-        <FontAwesomeIcon icon={faUser} size="s" style={{ color: "#3f4e18" }} className="user" />
-        <br />
-        <br />
-        <div className="password-container">
+        <label className="field">
+          <FontAwesomeIcon icon={faUser} size="s" className="field-icon" />
+          <input
+            type="email"
+            placeholder="Email"
+            aria-label="Email"
+            className="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+        </label>
+        <label className="field">
+          <FontAwesomeIcon icon={faLock} size="s" className="field-icon" />
           <input
             type={passwordVisible ? "text" : "password"}
             placeholder="Password"
+            aria-label="Password"
             className="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
-          <FontAwesomeIcon icon={faLock} size="s" style={{ color: "#3f4e18" }} className="lock" />
           <button
             type="button"
             onClick={togglePasswordVisibility}
             className={`toggle-password ${passwordVisible ? "active" : ""}`}
+            aria-label={passwordVisible ? "Hide password" : "Show password"}
           >
             <FontAwesomeIcon
               icon={passwordVisible ? faEyeSlash : faEye}
@@ -88,13 +90,11 @@ function Login() {
               style={{ color: "#3f4e18" }}
             />
           </button>
-        </div>
-        <br />
+        </label>
         <button className="logbut" type="submit" disabled={isSigningIn}>
           {isSigningIn ? "One moment..." : isSignup ? "Sign Up" : "Log In"}
         </button>
       </form>
-      <br />
       <button
         className="toggle-signup"
         onClick={() => {

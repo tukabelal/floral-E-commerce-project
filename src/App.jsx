@@ -37,23 +37,35 @@ function App() {
   }, [location.pathname]);
 
   return (
-    <div>
+    <div className="app">
       {location.pathname !== "/login" && <Header />}
       <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/plants" element={<PlantsPage />} />
-        <Route path="/tools" element={<ToolsPage />} />
-        <Route path="/sale" element={<Sale />} />
-        <Route path="/search-results" element={<SearchResults />} />
-        <Route path="/plants/:id" element={<ProductDetails category="plants" />} />
-        <Route path="/tools/:id" element={<ProductDetails category="tools" />} />
-        {INFO_PAGES.map((page) => (
-          <Route key={page.slug} path={page.path} element={<InfoPage {...page} />} />
-        ))}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <main className="app-main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/plants" element={<PlantsPage />} />
+          <Route path="/tools" element={<ToolsPage />} />
+          <Route path="/sale" element={<Sale />} />
+          <Route path="/search-results" element={<SearchResults />} />
+          <Route
+            path="/plants/:id"
+            element={<ProductDetails category="plants" />}
+          />
+          <Route
+            path="/tools/:id"
+            element={<ProductDetails category="tools" />}
+          />
+          {INFO_PAGES.map((page) => (
+            <Route
+              key={page.slug}
+              path={page.path}
+              element={<InfoPage {...page} />}
+            />
+          ))}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
       <Footer />
     </div>
   );

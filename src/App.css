@@ -1,26 +1,28 @@
 body {
-  background: none;
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  background: none;
   font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande";
 }
 
-html {
-  /* The closed cart panel sits off the right edge, which otherwise gives the
-     page a horizontal scrollbar and lets the header slide out of view. */
-  overflow-x: hidden;
+/* The app fills the window so the footer sits at the bottom of short pages
+   (the login screen) instead of floating in the middle of them. */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.app-main {
+  flex: 1 0 auto;
 }
 
 .login-wallpaper {
   background: url("/view-green-palm-tree-species-with-beautiful-foliage (1).jpg")
-    no-repeat;
-  background-size: 34cm 17cm;
+    no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 .logo:hover {
-  filter: drop-shadow(0 0 2em #56ec6faa);
-}
-.logo.react:hover {
   filter: drop-shadow(0 0 2em #56ec6faa);
 }

@@ -12,15 +12,17 @@ function ToolsPage() {
       <h1>Tools & Pots</h1>
       {isPending && <p>Loading tools and pots...</p>}
       {isError && <p>{errorMessage(error)}</p>}
-      <div className="tools-grid">
+      <div className="card-grid">
         {tools.map((item) => (
-          <div key={item.id} className="grid-item">
-            <Link to={`/tools/${item.id}`}>
-              <img src={assetUrl(item.image)} alt={item.name} className="tool-image" />
-              <p>{item.name}</p>
-              <p>{formatPrice(item.price)}</p>
-              {item.onSale && <div className="sale-tag">Sale</div>}
+          <div key={item.id} className="card">
+            <Link to={`/tools/${item.id}`} className="card-link">
+              <span className="card-media">
+                <img src={assetUrl(item.image)} alt={item.name} />
+              </span>
+              <p className="card-title">{item.name}</p>
+              <p className="card-price">{formatPrice(item.price)}</p>
             </Link>
+            {item.onSale && <div className="sale-tag">Sale</div>}
           </div>
         ))}
       </div>
