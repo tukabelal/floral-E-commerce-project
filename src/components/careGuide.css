@@ -1,0 +1,133 @@
+/* The care guide that closes the home page: the shop's own advice, on the
+   same dark olive the hero caption uses, so it reads as part of the page
+   rather than as a decoration above the footer. */
+.care {
+  width: 100%;
+  margin-top: 0;
+  padding: 3rem 0 3.25rem;
+  background-color: #212516;
+  color: #ffffff;
+}
+
+.care-head {
+  max-width: 100%;
+}
+
+.care-eyebrow {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cfe89b;
+}
+
+.care-title {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.care-intro {
+  max-width: 60ch;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.15rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.care-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.3rem 1.2rem 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.045);
+}
+
+.care-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e1fabf;
+  color: #212516;
+  font-size: 1rem;
+}
+
+.care-card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.care-step {
+  margin-right: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #cfe89b;
+}
+
+.care-card-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.care-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 1.5rem;
+  margin: 1.75rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.care-foot span {
+  flex: 1 1 320px;
+  max-width: 62ch;
+}
+
+.care-link {
+  color: #e1fabf;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.care-link:hover,
+.care-link:active,
+.care-link:visited {
+  color: #e1fabf;
+}
+
+@media (max-width: 640px) {
+  .care {
+    padding: 2.25rem 0 2.5rem;
+  }
+  .care-grid {
+    margin-top: 1.5rem;
+  }
+  .care-foot {
+    margin-top: 1.35rem;
+  }
+}

@@ -2,33 +2,54 @@
   padding-bottom: 0.5rem;
 }
 
+/* The hero is one block: the photo and its caption on the left, the product
+   slideshow on the right, both exactly the same height. The old version let
+   the tall slideshow set the row height and left a band of white under the
+   caption. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.73fr) minmax(0, 1fr);
   gap: 16px;
-  align-items: start;
-  padding-top: 1.25rem;
+  align-items: stretch;
+  aspect-ratio: 1232 / 540;
+  padding-top: 1rem;
 }
 
 .hero-copy {
   display: flex;
   flex-direction: column;
+  min-height: 0;
 }
 
 .pic {
   display: block;
+  flex: 1 1 auto;
   width: 100%;
-  aspect-ratio: 780 / 380;
+  min-height: 0;
   object-fit: cover;
+  object-position: center 60%;
+}
+
+/* Product photos keep their whole shape inside the slideshow instead of being
+   cropped by the box, the way the product cards already show them. */
+.hero .slideshow-container {
+  height: 100%;
+  aspect-ratio: auto;
+  background-color: #ffffff;
+}
+
+.hero .image {
+  object-fit: contain;
 }
 
 .footer2 {
   display: flex;
+  flex: 0 0 auto;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem 2rem;
-  padding: 2rem 1.75rem;
+  gap: 0.75rem 2rem;
+  padding: 1.4rem 1.75rem;
   background-color: #212516;
   color: #ffffff;
 }
@@ -110,10 +131,24 @@
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: 16px;
+    aspect-ratio: auto;
+  }
+  .pic {
+    flex: 0 0 auto;
+    aspect-ratio: 780 / 380;
+  }
+  /* Stacked, the slideshow becomes a square panel the same width as the
+     photos it shows, instead of a wide box with the product lost in white. */
+  .hero .slideshow-container {
+    width: min(100%, 440px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-height: none;
+    margin-inline: auto;
   }
   .footer2 {
-    padding: 1.5rem 1.25rem;
+    padding: 1.25rem 1.25rem;
   }
   .text {
     max-width: 26ch;
@@ -136,8 +171,8 @@
     padding-top: 0.75rem;
   }
   .footer2 {
-    padding: 1.25rem 1rem;
-    gap: 0.75rem;
+    padding: 1.1rem 1rem;
+    gap: 0.6rem;
   }
   .best-seller {
     margin-top: 2rem;

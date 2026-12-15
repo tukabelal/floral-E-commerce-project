@@ -6,6 +6,12 @@
   color: #3f4e18;
 }
 
+/* On the home page the care guide sits directly above the footer, so the two
+   blocks meet instead of leaving a strip of white between them. */
+.footer-flush {
+  margin-top: 0;
+}
+
 .footer-inner {
   display: flex;
   flex-direction: column;
@@ -132,6 +138,9 @@
 @media (max-width: 640px) {
   .footer {
     margin-top: 2.5rem;
+  }
+  .footer.footer-flush {
+    margin-top: 0;
   }
   .footer-inner {
     padding: 2rem 16px 1.5rem;

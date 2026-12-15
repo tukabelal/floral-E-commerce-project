@@ -7,7 +7,7 @@ import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
 import { assetUrl } from "../utils/assetUrl";
 import "./footer.css";
 
-function Footer() {
+function Footer({ flush = false }) {
   const location = useLocation();
 
   const isLogin = location.pathname === "/login";
@@ -25,7 +25,7 @@ function Footer() {
   };
 
   return (
-    <div className="footer" style={footerStyle}>
+    <div className={`footer${flush ? " footer-flush" : ""}`} style={footerStyle}>
       <div className="footer-inner">
         <div className="footer-top">
           <Link to="/" className="footer-brand">

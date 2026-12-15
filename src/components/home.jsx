@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Slideshow from "./slideshow";
+import CareGuide from "./careGuide";
 import { useProducts } from "../hooks/useProducts";
 import { errorMessage } from "../api/client";
 import { assetUrl, formatPrice } from "../utils/assetUrl";
@@ -89,6 +90,8 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      <CareGuide />
     </div>
   );
 };

@@ -66,7 +66,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer />
+      <Footer flush={location.pathname === "/"} />
     </div>
   );
 }
