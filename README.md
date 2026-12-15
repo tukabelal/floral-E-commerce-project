@@ -26,22 +26,23 @@ The first version of this front end was laid out with absolute positions and fix
 
 The layout is now built from flow: one content column (`max-width: 1280px`, centred), flex rows in the header and the footer, and CSS grids for the product cards. The fixed offsets are gone.
 
+- **Hero** - a full-width band, edge to edge of the window and wider on purpose than the centred column below it: photo and caption on the left, the square product panel on the right, the panel capped at 620px so it stays square on a very wide screen. Below 900px it stacks.
 - **Header** - logo, navigation, search and the account and cart controls share one row on a desktop; the search field moves to its own row below 1024px; below 640px the navigation becomes a row of its own and the search field takes the full width.
 - **Product grids** - `repeat(auto-fit, minmax(220px, 1fr))`, so the same markup gives five columns on a desktop, three on a tablet and two on a phone. Search results stay one per row on a phone because each card carries a description.
 - **Product cards** - every photo sits in the same square box with `object-fit: contain`, so rows line up whatever shape the original image is, and the sale badge is pinned to the card instead of offset by a magic number.
 - **Product page** - image and details side by side above 900px, stacked below it.
 - **Cart** - the panel is `min(360px, 92vw)`, each line is a grid rather than pixel offsets, and the summary stays pinned to the bottom of the panel.
 - **Login** - the wallpaper covers the viewport at any size, the fields are a full-width column, and on a phone the form sits on a light panel so it stays readable over the photo.
-- **Footer** - brand and newsletter on one row, links and social icons on the next, one centred column on a phone.
+- **Footer** - one centred column at every width: the brand, the newsletter, the link row and the social icons all sit on the page's centre line, stacked on a phone.
 - Icons that were click targets on their own (search, cart, the trash in the cart) now have a tap area of about 40px, and the navigation links are 44px tall on a phone.
 
 Checked in a real browser at 390px, 768px and 1440px on every page - home, plants, tools, sale, product, search, login, the info pages and the cart open. `document.scrollWidth` equals the viewport width on all of them, so nothing scrolls sideways and no element runs past the right edge.
 
 ## The home page
 
-The hero is one block. The photo and its dark caption sit on the left, the product slideshow on the right, and the panel takes the shape of the slides it shows: they are square product photos, so the panel is square and each photo fills it edge to edge instead of sitting in a wider box with white around it. Nothing is cropped (`object-fit: contain`, the treatment the product cards already use), the row height follows the square panel, and the two columns share one height at every width, so the caption and the panel end on the same line. Below 900px the panel runs the full width of the column under the photo and its caption.
+The hero is one block, and it runs edge to edge of the window, wider on purpose than the centred column the rest of the page uses. The photo and its dark caption sit on the left, the product slideshow on the right, and the panel takes the shape of the slides it shows: they are square product photos, so the panel is square and each photo fills it edge to edge instead of sitting in a wider box with white around it. Nothing is cropped (`object-fit: contain`, the treatment the product cards already use), the row height follows the square panel, and the two columns share one height at every width, so the caption and the panel end on the same line. The panel stops growing at 620px, so on a very wide screen the photo takes the extra width instead of the panel turning into a tower. Below 900px the band stacks: the photo, then its caption, then the square panel at full width.
 
-The page closes with a plant care guide directly above the footer: the four things that decide whether a houseplant settles in (light, watering by touch, drainage, repotting in spring), then a way into the plants and the pots. It is the shop's own advice rather than decoration, on the same dark olive as the hero caption, and it stacks to a single column on a phone.
+The page closes with a plant care guide directly above the footer, and the two bands meet with no gap between them: the four things that decide whether a houseplant settles in (light, watering by touch, drainage, repotting in spring), then a way into the plants and the pots. It is the shop's own advice rather than decoration, on the same dark olive as the hero caption, and it stacks to a single column on a phone.
 
 ## Run it locally
 
