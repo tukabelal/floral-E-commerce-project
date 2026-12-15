@@ -6,6 +6,12 @@ body {
   font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande";
 }
 
+html {
+  /* The closed cart panel sits off the right edge, which otherwise gives the
+     page a horizontal scrollbar and lets the header slide out of view. */
+  overflow-x: hidden;
+}
+
 .login-wallpaper {
   background: url("/view-green-palm-tree-species-with-beautiful-foliage (1).jpg")
     no-repeat;
