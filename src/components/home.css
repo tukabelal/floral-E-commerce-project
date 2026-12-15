@@ -146,11 +146,13 @@
     flex: 0 0 auto;
     aspect-ratio: 780 / 380;
   }
-  /* Stacked, the panel runs the full width of the column like the photo above
-     it, so the product fills its section instead of floating in white. */
+  /* Stacked, the panel is capped so a tablet does not get a 768px-tall square
+     under the photo. The cap keeps the panel square, so the square slides still
+     fill it edge to edge with nothing cropped; a phone is narrower than the cap
+     and keeps its full-width square. */
   .hero .slideshow-container {
-    width: 100%;
-    margin-inline: 0;
+    width: min(100%, 520px);
+    margin-inline: auto;
   }
   .footer2 {
     padding: 1.25rem 1.25rem;
