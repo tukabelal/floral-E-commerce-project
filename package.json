@@ -1,13 +1,18 @@
 {
-  "name": "e-commerce",
+  "name": "bloom-and-beyond",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Bloom & Beyond: a flower and plant shop built with React, Vite and a small Express API",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "api": "node --watch server/src/server.js",
+    "dev:all": "concurrently -n api,web -c blue,green \"npm:api\" \"npm:dev\"",
     "build": "vite build",
+    "build:demo": "VITE_BASE=/floral-E-commerce-project/ VITE_DEMO=true vite build",
+    "preview": "vite preview",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "test": "node --test \"server/test/*.test.js\""
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
@@ -15,11 +20,12 @@
     "@fortawesome/free-regular-svg-icons": "^6.7.2",
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
     "@fortawesome/react-fontawesome": "^0.2.2",
+    "@tanstack/react-query": "^5.108.7",
     "axios": "^1.8.4",
-    "dom": "^0.0.3",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-router": "^7.2.0",
     "react-router-dom": "^7.2.0"
   },
   "devDependencies": {
@@ -27,6 +33,7 @@
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^1.3.2",
+    "concurrently": "^9.1.2",
     "eslint": "^9.19.0",
     "eslint-plugin-react": "^7.37.4",
     "eslint-plugin-react-hooks": "^5.0.0",

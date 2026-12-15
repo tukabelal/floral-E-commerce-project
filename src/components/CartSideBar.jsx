@@ -1,11 +1,12 @@
-import React, { useContext } from "react";
-import { CartContext } from "./cartContext";
+import { useContext } from "react";
+import { CartContext } from "../context/cartContext";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
+import { assetUrl, formatPrice } from "../utils/assetUrl";
 import "./sideBar.css";
 
 function CartSidebar() {
-  const { cartItems, removeFromCart, updateItemQuantity } = useContext(CartContext);
+  const { cartItems, removeFromCart, updateItemQuantity, cartTotal } = useContext(CartContext);
 
   return (
     <div className="side">
@@ -15,16 +16,16 @@ function CartSidebar() {
       ) : (
         <>
           {cartItems.map((item) => (
-            <div key={item.id}>
+            <div key={`${item.id}-${item.size}`}>
               <div className="div">
-                <img className="item" src={item.url} alt={item.name} />
+                <img className="item" src={assetUrl(item.image)} alt={item.name} />
                 <FontAwesomeIcon
                   icon={faTrash}
                   className="trash"
                   onClick={() => removeFromCart(item.id, item.size)}
                 />
                 <p className="iname">{item.name}</p>
-                <p className="iprice">Price: ${Number(item.price).toFixed(2)}</p>
+                <p className="iprice">Price: {formatPrice(item.price)}</p>
                 <p className="isize">Size: {item.size}</p>
                 <div className="iquantity">
                   <button
@@ -47,21 +48,13 @@ function CartSidebar() {
                     +
                   </button>
                 </div>
-                <p className="itotal">
-                  Total: ${(Number(item.price) * item.quantity).toFixed(2)}
-                </p>
+                <p className="itotal">Total: {formatPrice(Number(item.price) * item.quantity)}</p>
               </div>
               <hr />
             </div>
           ))}
           <div className="cart-summary">
-            <h3>
-              Total Price: $
-              {cartItems.reduce(
-                (sum, item) => sum + Number(item.price) * item.quantity,
-                0
-              ).toFixed(2)}
-            </h3>
+            <h3>Total Price: {formatPrice(cartTotal)}</h3>
             <button
               className="checkout-button"
               onClick={() => alert("Proceeding to checkout!")}

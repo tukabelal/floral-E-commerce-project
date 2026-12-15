@@ -1,11 +1,10 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFacebook } from "@fortawesome/free-brands-svg-icons";
 import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 import { faTwitter } from "@fortawesome/free-brands-svg-icons";
 import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
-import { useLocation } from "react-router-dom";
+import { assetUrl } from "../utils/assetUrl";
 import "./footer.css";
 
 function Footer() {
@@ -30,8 +29,9 @@ function Footer() {
       <div className="footer" style={footerStyle}>
         <Link to="/">
           <img
-            src="/small logo for Bloom & Beyond plant shop.png"
+            src={assetUrl("/small logo for Bloom & Beyond plant shop.png")}
             className="logo"
+            alt="Bloom & Beyond Logo"
           />
         </Link>
 
@@ -60,7 +60,7 @@ function Footer() {
           style={linkStyle}
         />
         <br />
-        <Link to="/aboutUs" className="about" style={linkStyle}>
+        <Link to="/about" className="about" style={linkStyle}>
           About Us
         </Link>
         <Link to="/privacy" className="privacy" style={linkStyle}>
@@ -75,28 +75,13 @@ function Footer() {
         <Link to="/refund" className="refund" style={linkStyle}>
           Refund Policy
         </Link>
-        <Link to="/cutomerService" className="custSer" style={linkStyle}>
-          Cutomer Service
+        <Link to="/customer-service" className="custSer" style={linkStyle}>
+          Customer Service
         </Link>
         <div className="icons">
-          <FontAwesomeIcon
-            icon={faFacebook}
-            size="xl"
-            className="facebook"
-            style={linkStyle}
-          />
-          <FontAwesomeIcon
-            icon={faInstagram}
-            size="xl"
-            className="instagram"
-            style={linkStyle}
-          />
-          <FontAwesomeIcon
-            icon={faTwitter}
-            size="xl"
-            className="twitter"
-            style={linkStyle}
-          />
+          <FontAwesomeIcon icon={faFacebook} size="xl" className="facebook" style={linkStyle} />
+          <FontAwesomeIcon icon={faInstagram} size="xl" className="instagram" style={linkStyle} />
+          <FontAwesomeIcon icon={faTwitter} size="xl" className="twitter" style={linkStyle} />
         </div>
       </div>
     </>

@@ -1,47 +1,29 @@
-import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { useProducts } from "../hooks/useProducts";
+import { errorMessage } from "../api/client";
+import { assetUrl, formatPrice } from "../utils/assetUrl";
 import "./plants.css";
-import { Link } from "react-router";
-function Sale() {
-  const [sales, setSales] = useState([]);
 
-  useEffect(() => {
-    fetch("/images.json")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        return response.json();
-      })
-      .then((data) => {
-        if (Array.isArray(data.plants) && Array.isArray(data.toolsAndPots)) {
-          const combinedArray = [...data.plants, ...data.toolsAndPots];
-          const filteredSales = combinedArray.filter((item) => item.sale);
-          setSales(filteredSales);
-        } else {
-          console.error("Invalid data structure or missing arrays:", data);
-        }
-      })
-      .catch((error) => console.error("Error fetching data:", error));
-  }, []);
+function Sale() {
+  const { data: sales = [], isPending, isError, error } = useProducts({ onSale: true });
 
   return (
     <div className="plants-page">
       <h1>Sale</h1>
+      {isPending && <p>Loading the sale...</p>}
+      {isError && <p>{errorMessage(error)}</p>}
       <div className="tools-grid">
-        {sales.length > 0 ? (
-          sales.map((item, index) => (
-            <div key={`${item.id}-${index}`} className="grid-item">
-              <Link to={`/${item.category}/${item.id}`} className="link">
-                <img src={item.url} alt={item.name} className="tool-image" />
-                <h3>{item.name}</h3>
-                <p>${item.price}</p>
-                {item.sale && <div className="sale-tag">Sale</div>}
-              </Link>
-            </div>
-          ))
-        ) : (
-          <p>No items for sale</p>
-        )}
+        {!isPending && sales.length === 0 && <p>No items for sale</p>}
+        {sales.map((item) => (
+          <div key={item.id} className="grid-item">
+            <Link to={`/${item.category}/${item.id}`} className="link">
+              <img src={assetUrl(item.image)} alt={item.name} className="tool-image" />
+              <h3>{item.name}</h3>
+              <p>{formatPrice(item.price)}</p>
+              <div className="sale-tag">Sale</div>
+            </Link>
+          </div>
+        ))}
       </div>
     </div>
   );

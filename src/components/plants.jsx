@@ -1,28 +1,25 @@
-import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { useProducts } from "../hooks/useProducts";
+import { errorMessage } from "../api/client";
+import { assetUrl, formatPrice } from "../utils/assetUrl";
 import "./plants.css";
 
 function PlantsPage() {
-  const [plants, setPlants] = useState([]);
-
-  useEffect(() => {
-    fetch("/images.json")
-      .then((response) => response.json())
-      .then((data) => setPlants(data.plants))
-      .catch((error) => console.error("Error fetching tools data:", error));
-  }, []);
+  const { data: plants = [], isPending, isError, error } = useProducts({ category: "plants" });
 
   return (
     <div className="plants-page">
       <h1>Plants</h1>
+      {isPending && <p>Loading plants...</p>}
+      {isError && <p>{errorMessage(error)}</p>}
       <div className="tools-grid">
         {plants.map((item) => (
           <div key={item.id} className="grid-item">
             <Link to={`/plants/${item.id}`}>
-              <img src={item.url} alt={item.name} className="tool-image" />
+              <img src={assetUrl(item.image)} alt={item.name} className="tool-image" />
               <p>{item.name}</p>
-              <p>${item.price}</p>
-              {item.sale && <div className="sale-tag">Sale</div>}
+              <p>{formatPrice(item.price)}</p>
+              {item.onSale && <div className="sale-tag">Sale</div>}
             </Link>
           </div>
         ))}

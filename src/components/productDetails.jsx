@@ -1,36 +1,21 @@
-import React, { useState, useEffect, useContext } from "react";
-import { useParams } from "react-router-dom";
-import { CartContext } from "./cartContext";
+import { useContext, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { CartContext } from "../context/cartContext";
+import { useProduct } from "../hooks/useProducts";
+import { errorMessage } from "../api/client";
+import { assetUrl, formatPrice } from "../utils/assetUrl";
 import "./productDetails.css";
 
 function ProductDetails({ category }) {
   const { id } = useParams();
-  const [product, setProduct] = useState(null);
+  const { data: product, isPending, isError, error } = useProduct(id);
   const [number, setNumber] = useState(1);
   const [selectedSize, setSelectedSize] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
-  const { addToCart, updateItemQuantity } = useContext(CartContext);
-
-  useEffect(() => {
-    fetch("/images.json")
-      .then((response) => response.json())
-      .then((data) => {
-        const foundProduct = data[category]?.find(
-          (item) => item.id === parseInt(id)
-        );
-        setProduct(foundProduct);
-      })
-      .catch((error) =>
-        console.error("Error fetching product details:", error)
-      );
-  }, [id, category]);
+  const { addToCart } = useContext(CartContext);
 
   const handleQuantityChange = (change) => {
-    const newQuantity = Math.max(number + change, 1);
-    setNumber(newQuantity);
-    if (selectedSize) {
-      updateItemQuantity(product.id, selectedSize, newQuantity);
-    }
+    setNumber((current) => Math.max(current + change, 1));
   };
 
   const handleAddToCart = () => {
@@ -39,54 +24,60 @@ function ProductDetails({ category }) {
       return;
     }
 
-    const itemToAdd = {
+    addToCart({
       id: product.id,
       name: product.name,
-      url: product.url,
+      image: product.image,
       price: product.price,
       quantity: number,
       size: selectedSize,
-    };
-
-    addToCart(itemToAdd);
+    });
     setSuccessMessage(`"${product.name}" has been added to your cart!`);
     setTimeout(() => setSuccessMessage(""), 3000);
   };
 
-  if (!product) {
+  if (isPending) {
     return <p>Loading...</p>;
   }
 
+  if (isError || !product || (category && product.category !== category)) {
+    return (
+      <div className="product-details">
+        <p>{errorMessage(error, "We could not find that product.")}</p>
+        <Link to="/plants">Back to the shop</Link>
+      </div>
+    );
+  }
+
+  const sizes = product.sizes?.length ? product.sizes : ["One Size"];
+
   return (
     <div className="product-details">
-      {successMessage && (
-        <div className="success-message">{successMessage}</div>
-      )}
+      {successMessage && <div className="success-message">{successMessage}</div>}
       <h1 className="name">{product.name}</h1>
-      <img src={product.url} alt={product.name} />
-      <p className="price">${product.price}</p>
+      <img src={assetUrl(product.image)} alt={product.name} />
+      <p className="price">{formatPrice(product.price)}</p>
       <p className="desc">{product.description}</p>
       <label htmlFor="size" className="size">
         Size:
       </label>
       <select
+        id="size"
         className="options"
         value={selectedSize}
-        onChange={(e) => setSelectedSize(e.target.value)}
+        onChange={(event) => setSelectedSize(event.target.value)}
       >
         <option disabled hidden value="">
           Select Size
         </option>
-        <option value="S">Small</option>
-        <option value="M">Medium</option>
-        <option value="L">Large</option>
+        {sizes.map((size) => (
+          <option key={size} value={size}>
+            {size}
+          </option>
+        ))}
       </select>
       <div className="buttons">
-        <button
-          onClick={() => handleQuantityChange(-1)}
-          className="minus"
-          disabled={number <= 1}
-        >
+        <button onClick={() => handleQuantityChange(-1)} className="minus" disabled={number <= 1}>
           -
         </button>
         <span>{number}</span>

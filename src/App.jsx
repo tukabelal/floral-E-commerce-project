@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/header";
 import Login from "./components/login";
@@ -9,24 +9,23 @@ import PlantsPage from "./components/plants";
 import Home from "./components/home";
 import Sale from "./components/sale";
 import SearchResults from "./components/searchResult";
+import InfoPage from "./components/infoPage";
+import { INFO_PAGES } from "./data/infoPages";
+import NotFound from "./components/notFound";
 import "./App.css";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "auto", 
-    });
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [pathname]);
 
   return null;
 }
+
 function App() {
   const location = useLocation();
-  const isAuthenticated = !!localStorage.getItem("access_token");
 
   useEffect(() => {
     if (location.pathname === "/login") {
@@ -40,7 +39,7 @@ function App() {
   return (
     <div>
       {location.pathname !== "/login" && <Header />}
-      <ScrollToTop/>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
@@ -48,14 +47,12 @@ function App() {
         <Route path="/tools" element={<ToolsPage />} />
         <Route path="/sale" element={<Sale />} />
         <Route path="/search-results" element={<SearchResults />} />
-        <Route
-          path="/plants/:id"
-          element={<ProductDetails category="plants" />}
-        />
-        <Route
-          path="/tools/:id"
-          element={<ProductDetails category="toolsAndPots" />}
-        />
+        <Route path="/plants/:id" element={<ProductDetails category="plants" />} />
+        <Route path="/tools/:id" element={<ProductDetails category="tools" />} />
+        {INFO_PAGES.map((page) => (
+          <Route key={page.slug} path={page.path} element={<InfoPage {...page} />} />
+        ))}
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </div>

@@ -1,0 +1,502 @@
+[
+  {
+    "id": 1,
+    "name": "Norell Ceramic Pot, Matte Black",
+    "description": "A softly rounded pot in matte black ceramic, glazed inside so it can hold soil straight out of the box.",
+    "price": 34,
+    "image": "/plants/Norell Plant Pot - Black.jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": true,
+    "bestSeller": false
+  },
+  {
+    "id": 2,
+    "name": "Greeneria Bowl Planter, Black",
+    "description": "A wide, low bowl planter for tabletop arrangements and shallow-rooted plants.",
+    "price": 48,
+    "image": "/plants/Greeneria Round Sleek Black Ceramic Centerpiece Planter Pot - Modern Decorative Indoor Outdoor 5_ H x 12_ Flower Pot.jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": true,
+    "bestSeller": false
+  },
+  {
+    "id": 3,
+    "name": "Kevan Orb Pot, Black Wash",
+    "description": "A small orb pot with a hand-rubbed black wash that leaves the clay texture showing through.",
+    "price": 28,
+    "image": "/plants/Mini Orb Kevan Plant Pot - Black Washed (1).jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 4,
+    "name": "Bouclair Faux Plant in Matte Pot",
+    "description": "A low-maintenance faux plant, already potted in a matte black ceramic pot.",
+    "price": 39,
+    "image": "/plants/Bouclair _ Artificial Plant in Black Matte Ceramic Pot.jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": true
+  },
+  {
+    "id": 5,
+    "name": "Wood-Stand Planter, Black",
+    "description": "A black pot on a solid wood stand, sized for a desk or a narrow windowsill.",
+    "price": 42,
+    "image": "/plants/Buy Cute Black Plant Pot Wood Plant Holder Wood Black Planter Cactus Cache Pot Wood Desk Planter Online in India - Etsy.jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 6,
+    "name": "6-Inch Pot with Drainage Saucer",
+    "description": "A classic six-inch ceramic pot with a drainage hole and a matching saucer.",
+    "price": 22,
+    "image": "/plants/Ceramic Plant Pot 6 Inch Planter With Drainage Hole & Saucer For Indoor & Out___.jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": true,
+    "bestSeller": false
+  },
+  {
+    "id": 7,
+    "name": "Spider Plant, Variegated",
+    "description": "A variegated spider plant, around 60cm tall with its trailing plantlets.",
+    "price": 26,
+    "image": "/plants/Chlorophytum Variegatum - Spider Plant - 19 x 60cm (1).jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": true
+  },
+  {
+    "id": 8,
+    "name": "Fibre Clay Pot, Grey",
+    "description": "A lightweight fibre-clay pot in a soft grey, made for indoor and outdoor use.",
+    "price": 32,
+    "image": "/plants/Fibre Clay Plant Pots Indoor_Outdoor Modern Contemporary Flower Pot Planters Patio Decking Lawn Doorstep Porch Houseplant Shrub Topiary Bush Plant Pot Clay Planters (Grey, Small).jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 9,
+    "name": "Tiny Houseplant Trio",
+    "description": "Three small houseplants for shelves and small rooms, in nursery pots ready to repot.",
+    "price": 18,
+    "image": "/plants/Cute Small Houseplants Perfect For Tiny Spaces.jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 10,
+    "name": "Large Indoor Palm",
+    "description": "A full indoor palm in a large nursery pot, for the corner that needs some height.",
+    "price": 65,
+    "image": "/plants/Piante d'appartamento grandi _ Guida Giardino.jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 11,
+    "name": "Faux Eyebrow Leaf in Footed Pot",
+    "description": "A faux eyebrow-leaf plant in a white footed pot. No watering, no dropping leaves.",
+    "price": 45,
+    "image": "/plants/Faux Eyebrow Leaf Plant In White Footed Pot - World Market.jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 12,
+    "name": "Low-Light Plant Collection",
+    "description": "A set of six plants that cope with low light and very little attention.",
+    "price": 54,
+    "image": "/plants/The 6 Best Plants I Swear By for Even the Darkest Corners of My Home.jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 13,
+    "name": "Monstera Deliciosa",
+    "description": "A young monstera with its first split leaves, in a four-inch nursery pot.",
+    "price": 38,
+    "image": "/plants/Monstera Deliciosa Care.jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 14,
+    "name": "Fiddle Leaf Fig",
+    "description": "A fiddle leaf fig with broad, glossy leaves, around 60cm tall.",
+    "price": 58,
+    "image": "/plants/Download premium png of Fiddle leaf fig tree design element by Felix about tree png, plant png, png, potted plant, and leaf png 1224506.jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 15,
+    "name": "Bird of Paradise in Cream Pot",
+    "description": "A bird of paradise plant in a cream ceramic pot with a pebble top dressing.",
+    "price": 72,
+    "image": "/plants/b403c99f-0dc3-4107-9067-458d5aa49dfd.jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 16,
+    "name": "LuxenHome Tapered Planter, Black",
+    "description": "A tall tapered planter in matte black, sized for a floor plant.",
+    "price": 44,
+    "image": "/plants/LuxenHome Round Tapered 9_2_ H House Planter, Indoor_Outdoor Black.jpeg",
+    "category": "plants",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 101,
+    "name": "Matte Black Pots, Set of Two",
+    "description": "Two unglazed matte black pots in different sizes, each with a drainage hole.",
+    "price": 46,
+    "image": "/toolsPots/5ee4182a-04b9-4ce0-8aa7-a3dda0e7300a.jpeg",
+    "category": "tools",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": true,
+    "bestSeller": false
+  },
+  {
+    "id": 102,
+    "name": "Monochrome Stripe Bowl Planter",
+    "description": "A deep bowl planter in black and white, glazed by hand so no two stripes match.",
+    "price": 52,
+    "image": "/toolsPots/2ae76255-19ae-4012-9eed-485144e4e926.jpeg",
+    "category": "tools",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": true,
+    "bestSeller": false
+  },
+  {
+    "id": 103,
+    "name": "Walnut-Handled Garden Tool Set",
+    "description": "A hand trowel and a cultivator with walnut handles and stainless steel heads.",
+    "price": 68,
+    "image": "/toolsPots/Farmhouse Pottery - Walnut Handled Garden Tools.jpeg",
+    "category": "tools",
+    "sizes": [
+      "One Size"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 104,
+    "name": "Two-Tone Ridged Pot",
+    "description": "A ribbed pot that runs from warm taupe to white, with a matching saucer.",
+    "price": 30,
+    "image": "/toolsPots/977225d6-90c8-423e-9963-3349cba56437.jpeg",
+    "category": "tools",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": true
+  },
+  {
+    "id": 105,
+    "name": "Kensington Ceramic Planter",
+    "description": "A wide ceramic planter with a low foot, for larger houseplants.",
+    "price": 56,
+    "image": "/toolsPots/AllModern Kensington Ceramic Pot Planter _ Wayfair.jpeg",
+    "category": "tools",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 106,
+    "name": "White Pot on Wooden Stand",
+    "description": "A white ceramic pot raised on a slim wooden stand.",
+    "price": 36,
+    "image": "/toolsPots/White Flower Pot With Stand _ Hobby Lobby _ 1725639.jpeg",
+    "category": "tools",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": true,
+    "bestSeller": false
+  },
+  {
+    "id": 107,
+    "name": "Three-Piece Garden Tool Set",
+    "description": "Trowel, transplanter and cultivator with wooden handles and a hanging loop.",
+    "price": 44,
+    "image": "/toolsPots/Garden Tool Set.jpeg",
+    "category": "tools",
+    "sizes": [
+      "One Size"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 108,
+    "name": "Hand Cultivator",
+    "description": "A three-prong cultivator for loosening soil around plants that are already in.",
+    "price": 19,
+    "image": "/toolsPots/Hand Cultivator.jpeg",
+    "category": "tools",
+    "sizes": [
+      "One Size"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 109,
+    "name": "Chevron Stone Pot",
+    "description": "A cast stone pot with a carved chevron pattern and a weathered grey finish.",
+    "price": 40,
+    "image": "/toolsPots/download.jpeg",
+    "category": "tools",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 110,
+    "name": "Hand-Painted Concrete Planter",
+    "description": "A cast concrete planter painted by hand, so the pattern shifts from pot to pot.",
+    "price": 33,
+    "image": "/toolsPots/HAND-PAINTING – Vietnam concrete planter manufacturer, vietnamese ceramic wholesale.jpeg",
+    "category": "tools",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 111,
+    "name": "Marion Pot with Saucer, Small",
+    "description": "A small black pot with a matching saucer, for herbs and compact plants.",
+    "price": 24,
+    "image": "/toolsPots/Indoor Black Marion Pot with Saucer, Small.jpeg",
+    "category": "tools",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 112,
+    "name": "Everyday Pot with Saucer, Black",
+    "description": "A plain black pot and saucer, the workhorse for repotting day.",
+    "price": 16,
+    "image": "/toolsPots/Kmart Pot with Saucer - Black.jpeg",
+    "category": "tools",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 113,
+    "name": "Modern Column Planter, Black",
+    "description": "A straight-sided black planter with a matte finish, for tall plants.",
+    "price": 49,
+    "image": "/toolsPots/Black Modern Planter _ Hobby Lobby _ 6021794.jpeg",
+    "category": "tools",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 114,
+    "name": "Orb Pot, Charcoal",
+    "description": "A rounded charcoal pot with a soft matte finish.",
+    "price": 27,
+    "image": "/toolsPots/Mini Orb Kevan Plant Pot - Black Washed.jpeg",
+    "category": "tools",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 115,
+    "name": "Planting Shovel",
+    "description": "A pointed steel shovel for planting shrubs and bulbs.",
+    "price": 29,
+    "image": "/toolsPots/Planting Shovel.jpeg",
+    "category": "tools",
+    "sizes": [
+      "One Size"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 116,
+    "name": "Folding Field Shovel",
+    "description": "A compact steel shovel that folds down to fit in a bag, with a locking collar.",
+    "price": 34,
+    "image": "/toolsPots/Folding Shovel.jpeg",
+    "category": "tools",
+    "sizes": [
+      "One Size"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 117,
+    "name": "Harley Ridged Pot, White Stripe",
+    "description": "A 34cm ridged pot with a hand-painted white stripe.",
+    "price": 58,
+    "image": "/toolsPots/Harley Ridged Plant Pot - White Stripe - 34 x 32cm.jpeg",
+    "category": "tools",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  },
+  {
+    "id": 118,
+    "name": "Olly & Rose Pot, Charcoal, 25cm",
+    "description": "A large charcoal pot with a textured washed finish, for indoor or outdoor use.",
+    "price": 62,
+    "image": "/toolsPots/Olly & Rose Charcoal Grey Black Plant Pot 25cm Large Textured Washed Finish Outdoor and Indoor Plant Pot Planter for Flowers and Plants.jpeg",
+    "category": "tools",
+    "sizes": [
+      "Small",
+      "Medium",
+      "Large"
+    ],
+    "onSale": false,
+    "bestSeller": false
+  }
+]

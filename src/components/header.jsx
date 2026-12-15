@@ -1,34 +1,19 @@
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faUser,
-  faMagnifyingGlass,
-  faCartShopping,
-} from "@fortawesome/free-solid-svg-icons";
+import { faUser, faMagnifyingGlass, faCartShopping } from "@fortawesome/free-solid-svg-icons";
 import "./header.css";
 import CartSidebar from "./CartSideBar";
-import axios from "axios";
+import { useAuth } from "../context/authContext";
+import { errorMessage } from "../api/client";
+import { assetUrl } from "../utils/assetUrl";
 
 function Header() {
   const navigate = useNavigate();
+  const { isAuthenticated, user, logout, removeAccount } = useAuth();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [data, setData] = useState({ plants: [], toolsAndPots: [] });
-  const isAuthenticated = !!localStorage.getItem("access_token");
-
-  useEffect(() => {
-    fetch("/images.json")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch data");
-        }
-        return response.json();
-      })
-      .then((jsonData) => setData(jsonData))
-      .catch((error) => console.error("Error fetching data:", error));
-  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -41,21 +26,10 @@ function Header() {
     return () => document.removeEventListener("click", handleClickOutside);
   }, []);
 
-  const handleSearchClick = () => {
-    const plantMatches = data.plants
-      .map((item) => ({ ...item, category: "plants" }))
-      .filter((item) =>
-        item.name.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-
-    const toolMatches = data.toolsAndPots
-      .map((item) => ({ ...item, category: "toolsAndPots" }))
-      .filter((item) =>
-        item.name.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-
-    const results = [...plantMatches, ...toolMatches];
-    navigate("/search-results", { state: { results } });
+  const runSearch = () => {
+    const query = searchQuery.trim();
+    if (!query) return;
+    navigate(`/search-results?q=${encodeURIComponent(query)}`);
   };
 
   const toggleSidebar = () => {
@@ -71,39 +45,20 @@ function Header() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("access_token");
-    navigate("/login");
+    logout();
     setIsDropdownOpen(false);
-    alert("You have been logged out.");
+    navigate("/login");
   };
 
   const handleDeleteAccount = async () => {
-    const token = localStorage.getItem("access_token");
-    if (!token) {
-      alert("You must be logged in to delete your account.");
-      return;
-    }
+    if (!window.confirm("Delete your account? This cannot be undone.")) return;
 
     try {
-      const response = await axios.get("https://fakestoreapi.com/users", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
-      const userId = response.data[0]?.id;
-      if (!userId) {
-        alert("User ID not found. Unable to delete account.");
-        return;
-      }
-
-      await axios.delete(`https://fakestoreapi.com/users/${userId}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      localStorage.removeItem("access_token");
-      alert("Account deleted successfully.");
+      await removeAccount();
+      setIsDropdownOpen(false);
       navigate("/");
-    } catch (err) {
-      console.error("Error deleting account:", err);
-      alert("Failed to delete account. Please try again.");
+    } catch (error) {
+      alert(errorMessage(error, "We could not delete your account. Please try again."));
     }
   };
 
@@ -112,7 +67,7 @@ function Header() {
       <Link to="/">
         <img
           className="logo2"
-          src="/small logo for Bloom & Beyond plant shop.png"
+          src={assetUrl("/small logo for Bloom & Beyond plant shop.png")}
           alt="Bloom & Beyond Logo"
         />
       </Link>
@@ -139,28 +94,16 @@ function Header() {
         <div className="account-container">
           {isAuthenticated ? (
             <div className="logged-in">
-              <div
-                className="log"
-                onClick={handleDropdownToggle}
-                aria-expanded={isDropdownOpen}
-              >
-                <p className="loginn">Account</p>
+              <div className="log" onClick={handleDropdownToggle} aria-expanded={isDropdownOpen}>
+                <p className="loginn">{user?.name ? user.name.split(" ")[0] : "Account"}</p>
                 <FontAwesomeIcon icon={faUser} size="lg" className="user2" />
               </div>
               {isDropdownOpen && (
                 <div className="dropdown-menu" role="menu">
-                  <span
-                    onClick={handleLogout}
-                    className="dropdown-item"
-                    role="menuitem"
-                  >
+                  <span onClick={handleLogout} className="dropdown-item" role="menuitem">
                     Log Out
                   </span>
-                  <span
-                    onClick={handleDeleteAccount}
-                    className="dropdown-item"
-                    role="menuitem"
-                  >
+                  <span onClick={handleDeleteAccount} className="dropdown-item" role="menuitem">
                     Delete Account
                   </span>
                 </div>
@@ -180,15 +123,16 @@ function Header() {
             className="search-bar"
             placeholder="Search..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") runSearch();
+            }}
           />
           <FontAwesomeIcon
             icon={faMagnifyingGlass}
             size="lg"
             className="search"
-            onClick={() =>
-              navigate("/search-results", { state: { searchQuery } })
-            }
+            onClick={runSearch}
           />
         </div>
         <FontAwesomeIcon

@@ -1,0 +1,21 @@
+.info-page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande";
+  color: #3f4e18;
+  line-height: 1.7;
+}
+
+.info-page h1 {
+  font-size: 2.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-back {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-weight: 600;
+  color: #3f4e18;
+  text-decoration: underline;
+}
