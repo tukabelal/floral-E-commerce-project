@@ -20,44 +20,60 @@
   padding: 10px 0;
 }
 
+/* One cart line: image on the left, details stacked on the right. */
 .div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  grid-template-areas:
+    "image name"
+    "image size"
+    "image price"
+    "image quantity"
+    "image total";
+  align-items: start;
+  column-gap: 12px;
+  row-gap: 2px;
   position: relative;
   padding: 10px 0;
 }
 
 .item {
-  width: 150px;
-  height: 150px;
-  margin-right: 10px;
+  grid-area: image;
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 6px;
 }
 
 .iname {
+  grid-area: name;
+  margin: 0;
   opacity: 0.75;
+  font-weight: 600;
 }
 
 .trash {
   position: absolute;
-  left: 260px;
+  top: 6px;
+  right: 2px;
   cursor: pointer;
 }
 
 .isize {
-  position: absolute;
-  top: 40px;
-  left: 160px;
+  grid-area: size;
+  position: static;
+  margin: 0;
   opacity: 0.75;
-  font-size: large;
+  font-size: 0.95rem;
 }
 
 .iquantity {
-  position: absolute;
-  left: 175px;
-  margin-top: 160px;
+  grid-area: quantity;
+  position: static;
+  margin: 6px 0 0;
   display: flex;
-  justify-content: center;
+  gap: 8px;
+  justify-content: flex-start;
   align-items: center;
 }
 
@@ -67,10 +83,11 @@
   align-items: center;
   color: white;
   background-color: black;
-  width: 5px;
+  width: 26px;
+  height: 26px;
   font-size: small;
-  height: 25px;
-  padding: none;
+  border: none;
+  border-radius: 4px;
 }
 
 .plus2 {
@@ -79,16 +96,17 @@
   align-items: center;
   color: white;
   background-color: black;
-  width: 5px;
+  width: 26px;
+  height: 26px;
   font-size: small;
-  height: 25px;
-  padding: none;
+  border: none;
+  border-radius: 4px;
 }
 
 .iprice {
-  position: absolute;
-  bottom: 75px;
-  left: 160px;
+  grid-area: price;
+  position: static;
+  margin: 0;
 }
 
 hr {
@@ -128,6 +146,7 @@ hr {
 }
 
 .itotal {
+  grid-area: total;
   font-weight: bold;
-  margin-top: 10px;
+  margin: 4px 0 0;
 }

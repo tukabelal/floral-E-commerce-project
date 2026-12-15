@@ -94,7 +94,17 @@ function Header() {
         <div className="account-container">
           {isAuthenticated ? (
             <div className="logged-in">
-              <div className="log" onClick={handleDropdownToggle} aria-expanded={isDropdownOpen}>
+              <div
+                className="log"
+                onClick={handleDropdownToggle}
+                role="button"
+                aria-label="Account menu"
+                aria-expanded={isDropdownOpen}
+                tabIndex={0}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") handleDropdownToggle();
+                }}
+              >
                 <p className="loginn">{user?.name ? user.name.split(" ")[0] : "Account"}</p>
                 <FontAwesomeIcon icon={faUser} size="lg" className="user2" />
               </div>
@@ -110,7 +120,16 @@ function Header() {
               )}
             </div>
           ) : (
-            <div className="log" onClick={() => navigate("/login")}>
+            <div
+              className="log"
+              onClick={() => navigate("/login")}
+              role="button"
+              aria-label="Log in"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") navigate("/login");
+              }}
+            >
               <p className="loginn">Log In</p>
               <FontAwesomeIcon icon={faUser} size="lg" className="user2" />
             </div>
@@ -132,14 +151,28 @@ function Header() {
             icon={faMagnifyingGlass}
             size="lg"
             className="search"
+            role="button"
+            aria-label="Search"
+            aria-hidden={false}
+            tabIndex={0}
             onClick={runSearch}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") runSearch();
+            }}
           />
         </div>
         <FontAwesomeIcon
           icon={faCartShopping}
           size="lg"
           className="cart"
+          role="button"
+          aria-label="Open cart"
+          aria-hidden={false}
+          tabIndex={0}
           onClick={toggleSidebar}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") toggleSidebar();
+          }}
         />
       </div>
       <div className={`sidebar ${isSidebarOpen ? "open" : ""}`}>
