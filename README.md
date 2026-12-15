@@ -37,6 +37,12 @@ The layout is now built from flow: one content column (`max-width: 1280px`, cent
 
 Checked in a real browser at 390px, 768px and 1440px on every page - home, plants, tools, sale, product, search, login, the info pages and the cart open. `document.scrollWidth` equals the viewport width on all of them, so nothing scrolls sideways and no element runs past the right edge.
 
+## The home page
+
+The hero is one block. The photo and its dark caption sit on the left, the product slideshow on the right, and the two columns share one height at every width, so the caption and the slideshow end on the same line instead of leaving a band of white under the caption. The slideshow shows each product whole (`object-fit: contain` on white, the treatment the product cards already use) rather than cropping a wide photo into a tall box; below 900px it becomes a square panel the same width as the photos it shows.
+
+The page closes with a plant care guide directly above the footer: the four things that decide whether a houseplant settles in (light, watering by touch, drainage, repotting in spring), then a way into the plants and the pots. It is the shop's own advice rather than decoration, on the same dark olive as the hero caption, and it stacks to a single column on a phone.
+
 ## Run it locally
 
 You need Node 18 or newer.
